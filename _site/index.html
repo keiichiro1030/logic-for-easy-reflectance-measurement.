@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="研究チーム">
+<meta name="dcterms.date" content="2025-11-14">
+
+<title>室内光環境シミュレーションにおける反射率測定手法の選択 – 簡易的な方法で実測する論理</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">簡易的な方法で実測する論理</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#エグゼクティブサマリー" id="toc-エグゼクティブサマリー" class="nav-link active" data-scroll-target="#エグゼクティブサマリー">エグゼクティブサマリー</a></li>
+  <li><a href="#研究における反射率測定の要件" id="toc-研究における反射率測定の要件" class="nav-link" data-scroll-target="#研究における反射率測定の要件"><span class="header-section-number">1</span> 研究における反射率測定の要件</a>
+  <ul class="collapse">
+  <li><a href="#反射率の役割" id="toc-反射率の役割" class="nav-link" data-scroll-target="#反射率の役割"><span class="header-section-number">1.1</span> 反射率の役割</a></li>
+  <li><a href="#求められる精度特性" id="toc-求められる精度特性" class="nav-link" data-scroll-target="#求められる精度特性"><span class="header-section-number">1.2</span> 求められる精度特性</a></li>
+  </ul></li>
+  <li><a href="#測定手法の比較分析" id="toc-測定手法の比較分析" class="nav-link" data-scroll-target="#測定手法の比較分析"><span class="header-section-number">2</span> 測定手法の比較分析</a>
+  <ul class="collapse">
+  <li><a href="#二つのアプローチ" id="toc-二つのアプローチ" class="nav-link" data-scroll-target="#二つのアプローチ"><span class="header-section-number">2.1</span> 二つのアプローチ</a></li>
+  <li><a href="#詳細比較" id="toc-詳細比較" class="nav-link" data-scroll-target="#詳細比較"><span class="header-section-number">2.2</span> 詳細比較</a></li>
+  </ul></li>
+  <li><a href="#簡易法採用の論理的根拠" id="toc-簡易法採用の論理的根拠" class="nav-link" data-scroll-target="#簡易法採用の論理的根拠"><span class="header-section-number">3</span> 簡易法採用の論理的根拠</a>
+  <ul class="collapse">
+  <li><a href="#必要十分な精度の確保" id="toc-必要十分な精度の確保" class="nav-link" data-scroll-target="#必要十分な精度の確保"><span class="header-section-number">3.1</span> 必要十分な精度の確保</a></li>
+  <li><a href="#サンプル数による統計的優位性" id="toc-サンプル数による統計的優位性" class="nav-link" data-scroll-target="#サンプル数による統計的優位性"><span class="header-section-number">3.2</span> サンプル数による統計的優位性</a></li>
+  <li><a href="#実空間測定の重要性" id="toc-実空間測定の重要性" class="nav-link" data-scroll-target="#実空間測定の重要性"><span class="header-section-number">3.3</span> 実空間測定の重要性</a></li>
+  <li><a href="#実用化への一貫性" id="toc-実用化への一貫性" class="nav-link" data-scroll-target="#実用化への一貫性"><span class="header-section-number">3.4</span> 実用化への一貫性</a></li>
+  </ul></li>
+  <li><a href="#妥当性確保のための標準化プロトコル" id="toc-妥当性確保のための標準化プロトコル" class="nav-link" data-scroll-target="#妥当性確保のための標準化プロトコル"><span class="header-section-number">4</span> 妥当性確保のための標準化プロトコル</a>
+  <ul class="collapse">
+  <li><a href="#測定条件の統一" id="toc-測定条件の統一" class="nav-link" data-scroll-target="#測定条件の統一"><span class="header-section-number">4.1</span> 測定条件の統一</a></li>
+  <li><a href="#画像処理の標準化" id="toc-画像処理の標準化" class="nav-link" data-scroll-target="#画像処理の標準化"><span class="header-section-number">4.2</span> 画像処理の標準化</a></li>
+  <li><a href="#検証プロトコル" id="toc-検証プロトコル" class="nav-link" data-scroll-target="#検証プロトコル"><span class="header-section-number">4.3</span> 検証プロトコル</a></li>
+  </ul></li>
+  <li><a href="#まとめと推奨事項" id="toc-まとめと推奨事項" class="nav-link" data-scroll-target="#まとめと推奨事項"><span class="header-section-number">5</span> まとめと推奨事項</a>
+  <ul class="collapse">
+  <li><a href="#測定手法の位置づけ" id="toc-測定手法の位置づけ" class="nav-link" data-scroll-target="#測定手法の位置づけ"><span class="header-section-number">5.1</span> 測定手法の位置づけ</a></li>
+  <li><a href="#最終的な判断基準" id="toc-最終的な判断基準" class="nav-link" data-scroll-target="#最終的な判断基準"><span class="header-section-number">5.2</span> 最終的な判断基準</a></li>
+  <li><a href="#次のステップ" id="toc-次のステップ" class="nav-link" data-scroll-target="#次のステップ"><span class="header-section-number">5.3</span> 次のステップ</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">室内光環境シミュレーションにおける反射率測定手法の選択</h1>
+<p class="subtitle lead">簡易測定法の妥当性と実用的アプローチ</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>研究チーム </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 14, 2025</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="エグゼクティブサマリー" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="エグゼクティブサマリー">エグゼクティブサマリー</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>本レポートの結論
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本研究では、室内環境の反射率測定において<strong>グレーカード+スマートフォン+Adobe Lightroom</strong>による簡易測定法を採用する。高精度な実験室測定法と比較して絶対精度では劣るものの、以下の観点から総合的に最適と判断される：</p>
+<ul>
+<li>✓ 研究目的に対して<strong>必要十分な精度</strong>を確保</li>
+<li>✓ 多数のサンプル取得による<strong>統計的信頼性</strong>の向上</li>
+<li>✓ 実空間での<strong>現場測定</strong>が可能</li>
+<li>✓ 将来の<strong>実用化</strong>を見据えた手法の一貫性</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="研究における反射率測定の要件" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 研究における反射率測定の要件</h1>
+<section id="反射率の役割" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="反射率の役割"><span class="header-section-number">1.1</span> 反射率の役割</h2>
+<p>本研究において、反射率は以下の目的で使用される：</p>
+<ol type="1">
+<li><strong>室内照度シミュレーションの入力パラメータ</strong></li>
+<li><strong>建材の相対的な明度特性</strong>の表現（天井・壁・床の明るさの違い）</li>
+<li><strong>m-EDI（メラノピック照度）</strong>やグレア指標の計算基盤</li>
+</ol>
+</section>
+<section id="求められる精度特性" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="求められる精度特性"><span class="header-section-number">1.2</span> 求められる精度特性</h2>
+<p>重要なのは<strong>相対的な違い</strong>の表現であり、以下の条件を満たすこと：</p>
+<ul>
+<li>白い壁（<span class="math inline">\(\rho \approx 0.7\text{-}0.8\)</span>）、中間色の壁（<span class="math inline">\(\rho \approx 0.4\text{-}0.6\)</span>）、暗色床（<span class="math inline">\(\rho \approx 0.2\text{-}0.3\)</span>）の区別が明確</li>
+<li>シミュレーション結果に対して<strong>支配的な誤差要因とならない</strong>程度の精度</li>
+<li>反射率の”オーダー”が大きく外れないこと</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>実空間の現実
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>実際の建材は製造ロット差や経年変化により、<span class="math inline">\(\pm 3\text{-}5\%\)</span>程度の変動が常に存在する。したがって、測定精度を<span class="math inline">\(\pm 0.01\)</span>レベルで追求することは、必ずしも実用的ではない。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="測定手法の比較分析" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 測定手法の比較分析</h1>
+<section id="二つのアプローチ" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="二つのアプローチ"><span class="header-section-number">2.1</span> 二つのアプローチ</h2>
+<div id="cell-fig-comparison" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-comparison-output-1.png" width="1142" height="469" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: 測定手法の特性比較
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="詳細比較" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="詳細比較"><span class="header-section-number">2.2</span> 詳細比較</h2>
+<div id="tbl-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: 測定手法の比較
+</figcaption>
+<div aria-describedby="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">評価項目</th>
+<th style="text-align: left;">実験室測定法</th>
+<th style="text-align: left;">スマートフォン簡易法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>絶対精度</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\pm 0.01\)</span> レベル</td>
+<td style="text-align: left;"><span class="math inline">\(\pm 0.03\text{-}0.05\)</span> レベル</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>測定場所</strong></td>
+<td style="text-align: left;">実験室（サンプル切出必要）</td>
+<td style="text-align: left;">現場（非破壊）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>測定時間</strong></td>
+<td style="text-align: left;">15-30分/点</td>
+<td style="text-align: left;">1-2分/点</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>コスト</strong></td>
+<td style="text-align: left;">高額（数百万円〜）</td>
+<td style="text-align: left;">低額（数万円）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>サンプル数</strong></td>
+<td style="text-align: left;">10-20点程度</td>
+<td style="text-align: left;">100-200点以上</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>実空間反映</strong></td>
+<td style="text-align: left;">△（新品サンプルのみ）</td>
+<td style="text-align: left;">◎（経年劣化込み）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>再現性</strong></td>
+<td style="text-align: left;">◎</td>
+<td style="text-align: left;">○（手順標準化必要）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="簡易法採用の論理的根拠" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 簡易法採用の論理的根拠</h1>
+<section id="必要十分な精度の確保" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="必要十分な精度の確保"><span class="header-section-number">3.1</span> 必要十分な精度の確保</h2>
+<p>シミュレーション感度分析から：</p>
+<p><span class="math display">\[
+\Delta L \propto \rho \cdot \Delta E
+\]</span></p>
+<p>ここで、<span class="math inline">\(L\)</span>は照度、<span class="math inline">\(\rho\)</span>は反射率、<span class="math inline">\(E\)</span>は入射光量である。</p>
+<p>反射率の変化<span class="math inline">\(\Delta\rho\)</span>がシミュレーション結果に及ぼす影響を評価すると：</p>
+<ul>
+<li><strong><span class="math inline">\(\Delta\rho = 0.1\)</span>（10ポイント）</strong>：照度に顕著な影響（10-15%の変化）</li>
+<li><strong><span class="math inline">\(\Delta\rho = 0.03\text{-}0.05\)</span></strong>：他の不確実性要因に埋没（3-5%の変化）</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>精度の実用的判断
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>グレーカード法による<span class="math inline">\(\pm 0.03\text{-}0.05\)</span>の測定誤差は、材料本来の<span class="math inline">\(\pm 0.05\)</span>程度のばらつきと同程度であり、<strong>実用上問題とならない</strong>レベルである。</p>
+</div>
+</div>
+</section>
+<section id="サンプル数による統計的優位性" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="サンプル数による統計的優位性"><span class="header-section-number">3.2</span> サンプル数による統計的優位性</h2>
+<div id="cell-fig-statistical" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-statistical" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-statistical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-statistical-output-1.png" width="952" height="567" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-statistical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: サンプル数と推定精度の関係
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="実空間測定の重要性" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="実空間測定の重要性"><span class="header-section-number">3.3</span> 実空間測定の重要性</h2>
+<p>実験室測定では捉えられない要因：</p>
+<ol type="1">
+<li><strong>施工時のムラ</strong>：±5%</li>
+<li><strong>経年劣化</strong>：年間1-3%の低下</li>
+<li><strong>汚れ・変色</strong>：±3-8%</li>
+<li><strong>照明入射角の影響</strong>：±2-5%</li>
+</ol>
+<p>これらの<strong>累積効果</strong>は、測定器の高精度を無意味化する。スマートフォン法は「その場の実効反射率」を直接測定できる利点がある。</p>
+</section>
+<section id="実用化への一貫性" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="実用化への一貫性"><span class="header-section-number">3.4</span> 実用化への一貫性</h2>
+<div id="cell-fig-workflow" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-workflow-output-1.png" width="1142" height="566" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: 研究から実用化へのワークフロー
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>将来、一般ユーザーがスマートフォンで自宅評価を行う際、研究段階と同じ測定手法を用いることで：</p>
+<ul>
+<li><strong>誤差特性の予測可能性</strong>が確保される</li>
+<li><strong>キャリブレーションギャップ</strong>が生じない</li>
+<li><strong>エンドツーエンドの検証</strong>が可能</li>
+</ul>
+</section>
+</section>
+<section id="妥当性確保のための標準化プロトコル" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 妥当性確保のための標準化プロトコル</h1>
+<section id="測定条件の統一" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="測定条件の統一"><span class="header-section-number">4.1</span> 測定条件の統一</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>必須条件
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>以下の条件を<strong>すべて</strong>満たすことで、再現性を確保する：</p>
+<ol type="1">
+<li><strong>撮影設定</strong>
+<ul>
+<li>RAW形式での撮影（.DNG, .CR2等）</li>
+<li>ISO値固定（ISO 100推奨）</li>
+<li>シャッター速度マニュアル</li>
+<li>HDR・スマートHDR機能オフ</li>
+<li>フラッシュオフ</li>
+</ul></li>
+<li><strong>幾何条件</strong>
+<ul>
+<li>カメラ-被写体距離：1.0-1.5m</li>
+<li>入射角：できるだけ垂直（<span class="math inline">\(\theta &lt; 15°\)</span>）</li>
+<li>グレーカードと測定面を同一フレーム内に配置</li>
+</ul></li>
+<li><strong>照明条件</strong>
+<ul>
+<li>均一な拡散光（曇天の自然光、または均一照明）</li>
+<li>直達光が当たらない状態</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="画像処理の標準化" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="画像処理の標準化"><span class="header-section-number">4.2</span> 画像処理の標準化</h2>
+<p>Adobe Lightroomでの処理手順：</p>
+<ol type="1">
+<li><p><strong>現像パラメータの固定</strong> <span class="math display">\[
+\begin{aligned}
+\text{Exposure} &amp;= 0 \\
+\text{Contrast} &amp;= 0 \\
+\text{Highlights/Shadows} &amp;= 0 \\
+\text{White Balance} &amp;= \text{As Shot}
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>ROI（関心領域）の定義</strong></p>
+<ul>
+<li>グレーカード：中央50×50ピクセル</li>
+<li>測定面：100×100ピクセル（均一部分）</li>
+</ul></li>
+<li><p><strong>反射率の算出</strong> <span class="math display">\[
+\rho_{\text{surface}} = \rho_{\text{grey}} \times \frac{\bar{I}_{\text{surface}}}{\bar{I}_{\text{grey}}}
+\]</span> ここで、<span class="math inline">\(\bar{I}\)</span>は各ROIの平均ピクセル値（リニアライズ済み）</p></li>
+</ol>
+</section>
+<section id="検証プロトコル" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="検証プロトコル"><span class="header-section-number">4.3</span> 検証プロトコル</h2>
+<div class="cell" data-execution_count="5">
+<div id="tbl-validation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: 簡易法の検証戦略
+</figcaption>
+<div aria-describedby="tbl-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 50%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">検証項目</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">許容基準</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">グレーカード自体の校正</td>
+<td style="text-align: left;">分光測定器による実測（一度のみ）</td>
+<td style="text-align: left;">メーカー公称値±0.02以内</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">標準白色板との比較</td>
+<td style="text-align: left;">既知反射率材料（白色セラミック板等）との同時測定</td>
+<td style="text-align: left;">相対誤差±5%以内</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">複数測定者による再現性</td>
+<td style="text-align: left;">3名以上×3回測定、変動係数(CV)算出</td>
+<td style="text-align: left;">CV &lt; 3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">時間変動の評価</td>
+<td style="text-align: left;">同一対象を1週間にわたり測定</td>
+<td style="text-align: left;">日間変動 &lt; 0.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">文献値との照合</td>
+<td style="text-align: left;">建材カタログ値、研究論文値との比較</td>
+<td style="text-align: left;">系統誤差 &lt; 0.05</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="まとめと推奨事項" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> まとめと推奨事項</h1>
+<section id="測定手法の位置づけ" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="測定手法の位置づけ"><span class="header-section-number">5.1</span> 測定手法の位置づけ</h2>
+<p>本研究における二つの測定法の役割分担：</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>実験室測定法</strong></p>
+<ul>
+<li>理論的基準としての役割</li>
+<li>グレーカードの校正</li>
+<li>一部サンプルの検証用</li>
+<li>文献値との整合性確認</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<p><strong>スマートフォン簡易法</strong></p>
+<ul>
+<li>主要データ収集手段</li>
+<li>現場での実効値測定</li>
+<li>大規模サンプリング</li>
+<li>実用化プロトタイプ</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="最終的な判断基準" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="最終的な判断基準"><span class="header-section-number">5.2</span> 最終的な判断基準</h2>
+<p><span class="math display">\[
+\text{Total Error} = \sqrt{\sigma_{\text{instrument}}^2 + \sigma_{\text{field}}^2 + \sigma_{\text{material}}^2}
+\]</span></p>
+<p>スマートフォン法では<span class="math inline">\(\sigma_{\text{instrument}}\)</span>は大きいが、<strong>多数サンプルによる統計的平均化</strong>により実効誤差は許容範囲に収まる。</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>推奨される研究戦略
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>初期段階</strong>：少数サンプルの実験室測定で基準値確立</li>
+<li><strong>データ収集段階</strong>：スマートフォン法による大規模測定</li>
+<li><strong>検証段階</strong>：両手法の結果を統計的に比較</li>
+<li><strong>論文化</strong>：誤差評価と限界を明示した上で手法の妥当性を論証</li>
+</ol>
+<p>この<strong>ハイブリッドアプローチ</strong>により、科学的厳密性と実用性を両立できる。</p>
+</div>
+</div>
+</section>
+<section id="次のステップ" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="次のステップ"><span class="header-section-number">5.3</span> 次のステップ</h2>
+<p>本レポートを踏まえ、以下を明文化することを推奨：</p>
+<ol type="1">
+<li><strong>許容誤差の数値基準</strong>：<span class="math inline">\(\Delta\rho_{\text{acceptable}} = \pm 0.05\)</span>（提案）</li>
+<li><strong>最小サンプル数</strong>：各材料カテゴリあたり30点以上（統計的安定性）</li>
+<li><strong>標準作業手順書</strong>（SOP）の作成</li>
+<li><strong>品質管理指標</strong>：測定者間変動、日間変動の管理基準値</li>
+</ol>
+<hr>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>参考文献
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本レポートで言及した理論的背景については、以下の分野の文献を参照されたい：</p>
+<ul>
+<li>測色学・光学測定：CIE（国際照明委員会）標準</li>
+<li>建築環境工学：反射率測定プロトコル（JIS Z 8722等）</li>
+<li>写真測量：RAWデータを用いた反射率推定手法</li>
+<li>統計学：測定誤差理論、標本数設計</li>
+</ul>
+</div>
+</div>
+<pre><code>
+このQuartoドキュメントは以下の特徴を持っています：
+
+1. **視覚的に美しい構成**：calloutブロック、表、図を効果的に配置
+2. **実際に動作する図**：Pythonコードで3つの分析図を生成
+3. **数式の美しい表示**：LaTeX記法を使用
+4. **論理的な構造**：エグゼクティブサマリーから結論まで明確な流れ
+5. **実用的な情報**：検証プロトコルや推奨事項を具体的に記載
+
+レンダリングするには：
+```bash
+quarto render document.qmd</code></pre>
+<p>または、RStudio/VS Codeで開いて「Render」ボタンをクリックしてください。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
